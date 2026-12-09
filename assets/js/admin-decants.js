@@ -199,7 +199,7 @@
 
   window.openEditDecantModal = function (decantId) {
     if (!isOwner()) {
-      setStatusMessage("Only the Owner can edit decants.", true);
+      setStatusMessage("Access denied: Only the Owner can edit decants.", true);
       return;
     }
 
@@ -235,7 +235,7 @@
   window.submitEditDecant = async function (event) {
     event.preventDefault();
     if (!isOwner()) {
-      setStatusMessage("Only the Owner can update decants.", true);
+      setStatusMessage("Access denied: Only the Owner can update decants.", true);
       return;
     }
     if (!editingDecantId) return;
@@ -403,7 +403,7 @@
                   Delete
                 </button>
               </div>`
-            : `<p class="text-[11px] text-zinc-500">Staff can add decants. Stock toggle, Edit &amp; Delete are Owner-only.</p>`;
+            : `<p class="text-[11px] text-zinc-500">Staff can add decants only. Stock, Edit &amp; Delete are Owner-only.</p>`;
 
           return `
             <div class="bg-zinc-900 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
@@ -445,7 +445,7 @@
 
   window.toggleDecantStock = async function (decantId, nextInStock, decantName) {
     if (!isOwner()) {
-      setStatusMessage("Only the Owner can change In Stock / Out of Stock status.", true);
+      setStatusMessage("Access denied: Only the Owner can set In Stock / Out of Stock.", true);
       return;
     }
     if (!decantId) return;
@@ -560,7 +560,7 @@
 
   window.deleteDecant = async function (decantId, decantName) {
     if (!isOwner()) {
-      setStatusMessage("Only the Owner can delete decants.", true);
+      setStatusMessage("Access denied: Only the Owner can delete decants.", true);
       return;
     }
     if (!decantId) return;

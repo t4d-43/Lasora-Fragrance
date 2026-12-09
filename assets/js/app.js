@@ -8,8 +8,8 @@ const STORE_CONFIG = {
   currency: "Rs.",
   deliveryFee: 350,
   maxDecantPrice: 8000,
-  ownerPin: "9999",
-  staffPin: "1234",
+  ownerPin: "0088",
+  staffPin: "0131",
   supabaseUrl: "https://vvxvnvmoshlcivfexllh.supabase.co",
   supabaseAnonKey: "sb_publishable_epyr09ilkRwxOikgucsYuQ_8siVYtsI",
   emailjs: {
@@ -25,10 +25,23 @@ let activeCategory = "All";
 let cart = [];
 let adminRole = null;
 
-function isOwnerAdmin() {
-  return adminRole === "Owner (Full Control)";
+function getCurrentAdminRole() {
+  if (adminRole === "Owner (Full Control)" || adminRole === "Staff (Add Decant & Confirm Order)") {
+    return adminRole;
+  }
+  const saved = sessionStorage.getItem("lasora_admin_role");
+  if (saved === "Owner (Full Control)" || saved === "Staff (Add Decant & Confirm Order)") {
+    adminRole = saved;
+    return adminRole;
+  }
+  return null;
 }
 
+function isOwnerAdmin() {
+  return getCurrentAdminRole() === "Owner (Full Control)";
+}
+
+window.getCurrentAdminRole = getCurrentAdminRole;
 window.isOwnerAdmin = isOwnerAdmin;
 
 function sbHeaders(extra = {}) {
@@ -59,7 +72,7 @@ function generateOrderId() {
 }
 
 // =========================================================
-// PRODUCTS / DECANTS
+// PRODUCTS / DECANTS (STOREFRONT)
 // =========================================================
 async function loadProducts() {
   const grid = document.getElementById("products-grid");
@@ -535,6 +548,11 @@ function handleAdminPinLogin(event) {
     return;
   }
 
+  if (errEl) {
+    errEl.textContent = "";
+    errEl.classList.add("hidden");
+  }
+
   sessionStorage.setItem("lasora_admin_role", adminRole);
   showAdminDashboard();
 }
@@ -553,6 +571,9 @@ function showAdminDashboard() {
 function lockAdminImmediately() {
   adminRole = null;
   sessionStorage.removeItem("lasora_admin_role");
+  if (typeof window.closeEditDecantModal === "function") {
+    window.closeEditDecantModal();
+  }
   document.getElementById("admin-dashboard")?.classList.add("hidden");
   document.getElementById("admin-lock-screen")?.classList.remove("hidden");
   const pinInput = document.getElementById("admin-pin-input");
@@ -692,6 +713,10 @@ async function deleteOrderByAdmin(orderId) {
   }
 }
 
+if (document.getElementById("admin-lock-screen")) {
+  lockAdminImmediately();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initEmailJS();
   loadCart();
@@ -700,6 +725,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("admin-lock-screen")) {
     lockAdminImmediately();
   }
+
+  window.addEventListener("pageshow", () => {
+    if (document.getElementById("admin-lock-screen")) {
+      lockAdminImmediately();
+    }
+  });
 
   window.addEventListener("pagehide", () => {
     if (document.getElementById("admin-lock-screen")) {
