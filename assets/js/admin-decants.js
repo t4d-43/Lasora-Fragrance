@@ -1,16 +1,22 @@
 // =========================================================
-// LASORA FRAGRANCE - ADMIN DECANTS CRUD & STOCK TOGGLE
+// LASORA FRAGRANCE - ADMIN DECANTS (STRICT OWNER PERMISSIONS)
 // =========================================================
 (function () {
   const MAX_DECANT_PRICE = 8000;
+  const OWNER_ROLE_LABEL = "Owner (Full Control)";
   let cachedAdminDecants = [];
   let editingDecantId = null;
 
-  function isOwner() {
-    if (typeof window.isOwnerAdmin === "function") {
-      return window.isOwnerAdmin();
+  function getActiveRoleSafe() {
+    if (typeof window.getCurrentAdminRole === "function") {
+      const r = window.getCurrentAdminRole();
+      if (r) return r;
     }
-    return sessionStorage.getItem("lasora_admin_role") === "Owner (Full Control)";
+    return sessionStorage.getItem("lasora_admin_role") || "";
+  }
+
+  function isOwner() {
+    return getActiveRoleSafe() === OWNER_ROLE_LABEL;
   }
 
   function getConfig() {
@@ -199,7 +205,7 @@
 
   window.openEditDecantModal = function (decantId) {
     if (!isOwner()) {
-      setStatusMessage("Access denied: Only the Owner can edit decants.", true);
+      setStatusMessage("Owner permission required to edit decants.", true);
       return;
     }
 
@@ -235,7 +241,7 @@
   window.submitEditDecant = async function (event) {
     event.preventDefault();
     if (!isOwner()) {
-      setStatusMessage("Access denied: Only the Owner can update decants.", true);
+      setStatusMessage("Owner permission required to update decants.", true);
       return;
     }
     if (!editingDecantId) return;
@@ -376,34 +382,35 @@
             ? "bg-amber-400/15 text-amber-300 border border-amber-400/30 hover:bg-amber-400 hover:text-black"
             : "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-black";
 
-          const ownerActionsHtml = owner
-            ? `
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onclick="toggleDecantStock('${id}', ${!isInStock}, '${name}')"
-                  class="flex-1 px-3 py-1.5 rounded-lg transition font-semibold text-xs ${toggleBtnClass}"
-                >
-                  ${isInStock ? "Out of Stock" : "In Stock"}
-                </button>
+          const controlsHtml =
+            owner === true
+              ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="toggleDecantStock('${id}', ${!isInStock}, '${name}')"
+                    class="flex-1 px-3 py-1.5 rounded-lg transition font-semibold text-xs ${toggleBtnClass}"
+                  >
+                    ${isInStock ? "Out of Stock" : "In Stock"}
+                  </button>
 
-                <button
-                  type="button"
-                  onclick="openEditDecantModal('${id}')"
-                  class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500 hover:text-black transition font-semibold text-xs"
-                >
-                  Edit
-                </button>
+                  <button
+                    type="button"
+                    onclick="openEditDecantModal('${id}')"
+                    class="px-3 py-1.5 rounded-lg bg-sky-500/15 text-sky-300 border border-sky-500/30 hover:bg-sky-500 hover:text-black transition font-semibold text-xs"
+                  >
+                    Edit
+                  </button>
 
-                <button
-                  type="button"
-                  onclick="deleteDecant('${id}', '${name}')"
-                  class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition font-semibold text-xs"
-                >
-                  Delete
-                </button>
-              </div>`
-            : `<p class="text-[11px] text-zinc-500">Staff can add decants only. Stock, Edit &amp; Delete are Owner-only.</p>`;
+                  <button
+                    type="button"
+                    onclick="deleteDecant('${id}', '${name}')"
+                    class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition font-semibold text-xs"
+                  >
+                    Delete
+                  </button>
+                </div>`
+              : `<span class="inline-block text-[11px] text-zinc-500">Add only (Staff)</span>`;
 
           return `
             <div class="bg-zinc-900 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
@@ -433,7 +440,7 @@
                   <span>10ml: <strong class="text-amber-300">${currency} ${p10}</strong></span>
                 </div>
 
-                ${ownerActionsHtml}
+                ${controlsHtml}
               </div>
             </div>`;
         })
@@ -445,7 +452,7 @@
 
   window.toggleDecantStock = async function (decantId, nextInStock, decantName) {
     if (!isOwner()) {
-      setStatusMessage("Access denied: Only the Owner can set In Stock / Out of Stock.", true);
+      setStatusMessage("Owner permission required to change stock status.", true);
       return;
     }
     if (!decantId) return;
@@ -560,7 +567,7 @@
 
   window.deleteDecant = async function (decantId, decantName) {
     if (!isOwner()) {
-      setStatusMessage("Access denied: Only the Owner can delete decants.", true);
+      setStatusMessage("Owner permission required to delete decants.", true);
       return;
     }
     if (!decantId) return;
