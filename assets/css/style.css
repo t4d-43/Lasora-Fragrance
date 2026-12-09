@@ -315,3 +315,42 @@ iframe {
     max-width: 170px;
   }
 }
+/* =========================================================
+   MOBILE HEADER & BRAND FIT FIX
+   ========================================================= */
+@media (max-width: 640px) {
+  header,
+  nav,
+  .navbar,
+  .site-header {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  .lasora-brand-logo {
+    gap: 8px;
+    max-width: 155px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .lasora-brand-logo img,
+  .lasora-brand-logo svg {
+    height: 32px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  /* Mobile වල ලොකු brand title / letter-spacing නිසා header එක පළල වීම නවත්වන්න */
+  header h1,
+  header .brand-title,
+  header span,
+  nav h1,
+  nav .brand-title,
+  nav span {
+    letter-spacing: 0.04em !important;
+    word-break: break-word;
+  }
+}
