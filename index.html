@@ -3,216 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lasora Fragrance | Authentic Luxury Perfume Decants</title>
+  <title>Lasora Fragrance | Luxury Perfume Decants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-<body>
+<body id="home" class="bg-black text-white min-h-screen flex flex-col">
 
-  <!-- NAVBAR -->
-  <header class="sticky top-0 z-40 bg-[#0c0b0b]/90 backdrop-blur-md border-b border-stone-800/80">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="index.html" class="text-2xl md:text-3xl font-serif-luxury font-bold tracking-wider gold-gradient-text">
-        LASORA FRAGRANCE
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-black/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span id="nav-brand-name" class="text-base sm:text-lg tracking-widest text-amber-300">LASORA FRAGRANCE</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm text-stone-300">
-        <a href="index.html" class="text-[#d4af37] font-medium">Home</a>
-        <a href="shop.html" class="hover:text-[#d4af37] transition">Decants Shop</a>
-        <a href="about.html" class="hover:text-[#d4af37] transition">Our Process</a>
-        <a href="contact.html" class="hover:text-[#d4af37] transition">Contact</a>
+      <nav class="flex items-center gap-5 text-sm text-zinc-300">
+        <a href="#home" class="hover:text-amber-300 transition">Home</a>
+        <a href="#our-products" class="hover:text-amber-300 transition">Our Products</a>
+        <a href="#our-process" class="hover:text-amber-300 transition">Our Process</a>
+        <a href="#contact-section" class="hover:text-amber-300 transition">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <button onclick="openCart()" class="relative px-4 py-2 rounded-full border border-[#d4af37]/50 text-xs font-medium text-[#d4af37] hover:bg-[#d4af37] hover:text-black transition">
-          Bag (<span class="cart-count-badge">0</span>)
+      <div class="flex items-center gap-2.5">
+        <button
+          id="customer-auth-btn"
+          type="button"
+          onclick="openCustomerPortal()"
+          class="px-3.5 py-2 rounded-full text-xs font-semibold border border-amber-400/40 text-amber-300 hover:bg-amber-400 hover:text-black transition"
+        >
+          Login / My Orders
         </button>
-        <button onclick="toggleMobileMenu()" class="md:hidden text-stone-300 p-2 border border-stone-800 rounded-lg">
-          ☰
+
+        <button
+          id="cart-open-btn"
+          type="button"
+          onclick="openCart()"
+          class="px-4 py-2 rounded-full text-xs font-bold bg-amber-400 text-black hover:bg-amber-300 transition flex items-center gap-2"
+        >
+          <span>Cart</span>
+          <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-black text-amber-300 text-[11px]">0</span>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#151414] border-b border-stone-800 px-4 py-4 space-y-3 text-sm">
-      <a href="index.html" class="block text-[#d4af37]">Home</a>
-      <a href="shop.html" class="block text-stone-300">Decants Shop</a>
-      <a href="about.html" class="block text-stone-300">Our Process</a>
-      <a href="contact.html" class="block text-stone-300">Contact</a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden py-20 md:py-28 border-b border-stone-800/60">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <span class="inline-block text-xs uppercase tracking-[0.25em] text-[#d4af37] border border-[#d4af37]/40 px-3 py-1 rounded-full mb-5">
-          5ml & 10ml Pocket Decants • Under Rs. 5,000
+  <!-- Hero / Home Section -->
+  <section class="relative overflow-hidden border-b border-white/10 py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-5">
+        <span class="luxury-pill">
+          5ML &amp; 10ML POCKET DECANTS • UNDER RS. 8,000
         </span>
-        <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6">
-          Luxury Scents, <br />
-          <span class="gold-gradient-text">Accessible to Everyone.</span>
+        <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
+          Luxury Scents, Accessible to Everyone.
         </h1>
-        <p class="text-stone-400 text-base leading-relaxed mb-8 max-w-lg">
-          Experience world-class fragrances without spending Rs. 50,000+ on a full bottle. Hand-decanted into sleek 5ml and 10ml glass spray atomizers starting from Rs. 450.
+        <p class="text-zinc-400 text-sm sm:text-base max-w-xl">
+          Hand-poured 5ml and 10ml decants from sealed original bottles. Order as a guest or login to view your orders and live confirmation status.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <a href="shop.html" class="gold-btn px-7 py-3.5 rounded-full text-sm">
-            Explore All Decants
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#our-products" class="px-6 py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition">
+            Our Products
           </a>
-          <a href="about.html" class="px-7 py-3.5 rounded-full border border-stone-700 text-sm text-stone-300 hover:border-[#d4af37] transition">
-            How Decanting Works
-          </a>
+          <button
+            type="button"
+            onclick="openCustomerPortal()"
+            class="px-6 py-3 rounded-xl bg-zinc-900 border border-white/15 text-white font-semibold text-sm hover:border-amber-400 transition"
+          >
+            My Orders &amp; Account
+          </button>
         </div>
       </div>
 
-      <div class="relative">
-        <div class="rounded-3xl overflow-hidden border border-[#d4af37]/30 shadow-2xl">
-          <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80" alt="Lasora Perfume Decant Bottle" class="w-full h-[420px] object-cover" />
+      <div class="bg-zinc-950 border border-white/10 rounded-3xl p-6 space-y-4">
+        <div class="flex items-center justify-between text-xs text-zinc-400">
+          <span>Islandwide Delivery</span>
+          <span class="text-amber-300 font-semibold">Rs. 350</span>
         </div>
-        <div class="absolute -bottom-5 left-6 bg-[#151414] border border-stone-800 px-5 py-3 rounded-2xl shadow-xl">
-          <p class="text-xs text-stone-400">10ml Glass Atomizer</p>
-          <p class="text-sm font-semibold text-[#d4af37]">~150 Sprays • Max Rs. 1,000</p>
+        <div class="p-4 rounded-2xl bg-zinc-900/80 border border-white/10 space-y-2">
+          <p class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Quick Guide</p>
+          <p class="text-sm text-zinc-200">1. Choose 5ml or 10ml decants and add to cart.</p>
+          <p class="text-sm text-zinc-200">2. Checkout with or without logging in.</p>
+          <p class="text-sm text-zinc-200">3. Track by Order ID or check status inside <strong>My Orders</strong>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURED DECANTS -->
-  <section class="py-16 max-w-6xl mx-auto px-4">
-    <div class="flex items-end justify-between mb-10">
+  <!-- Our Products Section -->
+  <section id="our-products" class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-14 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
       <div>
-        <p class="text-xs uppercase tracking-widest text-[#d4af37] mb-1">Curated Collection</p>
-        <h2 class="text-3xl md:text-4xl font-bold">Popular 5ml & 10ml Decants</h2>
+        <h2 class="text-2xl sm:text-3xl font-semibold">Our Products</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">Select bottle size (5ml or 10ml) and add to your cart.</p>
       </div>
-      <a href="shop.html" class="text-sm text-[#d4af37] hover:underline">View All →</a>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-filter="All" onclick="setCategoryFilter('All')" class="filter-btn active-filter px-4 py-2 rounded-full text-xs font-semibold border border-white/15">All</button>
+        <button type="button" data-filter="Men" onclick="setCategoryFilter('Men')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15">Men</button>
+        <button type="button" data-filter="Women" onclick="setCategoryFilter('Women')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15">Women</button>
+        <button type="button" data-filter="Unisex" onclick="setCategoryFilter('Unisex')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold border border-white/15">Unisex</button>
+      </div>
     </div>
 
-    <div id="featured-products" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </section>
-
-  <!-- WHY DECANTS -->
-  <section class="py-16 bg-[#121111] border-y border-stone-800/70">
-    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-center">
-      <div class="p-6 rounded-2xl bg-[#181616] border border-stone-800">
-        <div class="text-2xl mb-3 text-[#d4af37]">✦</div>
-        <h3 class="text-xl font-bold mb-2">100% Authentic Juice</h3>
-        <p class="text-xs text-stone-400 leading-relaxed">Extracted directly from original retail bottles using sterile syringes—zero dilution, zero alcohol added.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-[#181616] border border-stone-800">
-        <div class="text-2xl mb-3 text-[#d4af37]">✦</div>
-        <h3 class="text-xl font-bold mb-2">Budget Friendly (≤ Rs. 1,000)</h3>
-        <p class="text-xs text-stone-400 leading-relaxed">Build a versatile scent wardrobe for office, gym, and dates without breaking the bank.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-[#181616] border border-stone-800">
-        <div class="text-2xl mb-3 text-[#d4af37]">✦</div>
-        <h3 class="text-xl font-bold mb-2">Leak-Proof Glass Sprayers</h3>
-        <p class="text-xs text-stone-400 leading-relaxed">Fine-mist 5ml (~75 sprays) and 10ml (~150 sprays) pocket bottles sealed with Teflon tape.</p>
-      </div>
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <p class="text-sm text-zinc-400">Loading decants...</p>
     </div>
   </section>
 
-  <!-- TRACK ORDER STATUS -->
-  <section class="pt-10 max-w-6xl mx-auto px-4">
-    <div class="bg-[#151414] border border-stone-800 rounded-2xl p-5">
-      <h3 class="text-2xl font-bold text-white mb-1">Track Your Order</h3>
-      <p class="text-xs text-stone-400 mb-4">Enter your Order ID (e.g., LSR-123456) to check if it is Pending or Order Confirmed.</p>
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <input id="track-order-input" type="text" placeholder="Enter Order ID (e.g. LSR-123456)" class="flex-1 bg-stone-900 border border-stone-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
-        <button onclick="trackOrderById()" class="gold-btn px-6 py-2.5 rounded-xl text-xs">Check Status</button>
+  <!-- Our Process Section -->
+  <section id="our-process" class="max-w-7xl mx-auto w-full px-4 sm:px-6 pb-14 space-y-6">
+    <div>
+      <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Crafted With Care</span>
+      <h2 class="text-2xl sm:text-3xl font-semibold mt-1">Our Process</h2>
+      <p class="text-xs sm:text-sm text-zinc-400">From authentic retail bottles to hygienic glass atomizers delivered to your doorstep.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-zinc-950 border border-white/10 rounded-2xl p-5 space-y-2">
+        <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400/15 text-amber-300">Step 01</span>
+        <h3 class="text-base font-semibold text-white">100% Authentic Source</h3>
+        <p class="text-xs text-zinc-400">Every decant is extracted strictly from genuine, sealed original fragrance bottles—never diluted.</p>
       </div>
-      <div id="track-order-result" class="mt-3"></div>
+
+      <div class="bg-zinc-950 border border-white/10 rounded-2xl p-5 space-y-2">
+        <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400/15 text-amber-300">Step 02</span>
+        <h3 class="text-base font-semibold text-white">Sterile Extraction</h3>
+        <p class="text-xs text-zinc-400">Measured accurately with clean syringes into leak-proof 5ml and 10ml glass spray atomizers.</p>
+      </div>
+
+      <div class="bg-zinc-950 border border-white/10 rounded-2xl p-5 space-y-2">
+        <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400/15 text-amber-300">Step 03</span>
+        <h3 class="text-base font-semibold text-white">Custom Labeling</h3>
+        <p class="text-xs text-zinc-400">Each atomizer is neatly labeled with the fragrance name and volume so your collection stays organized.</p>
+      </div>
+
+      <div class="bg-zinc-950 border border-white/10 rounded-2xl p-5 space-y-2">
+        <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400/15 text-amber-300">Step 04</span>
+        <h3 class="text-base font-semibold text-white">Safe Delivery</h3>
+        <p class="text-xs text-zinc-400">Bubble-wrapped securely and dispatched islandwide with live tracking via Order ID or My Orders.</p>
+      </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="py-10 text-center text-xs text-stone-500">
-    <p class="font-serif-luxury text-lg text-[#d4af37] mb-2">LASORA FRAGRANCE</p>
-    <p>© 2026 Lasora Fragrance Sri Lanka. All Rights Reserved. <a href="admin.html" class="text-stone-600 hover:text-[#d4af37] ml-2">Admin</a></p>
+  <!-- Track Your Order Section -->
+  <section id="track-order-section" class="max-w-4xl mx-auto w-full px-4 sm:px-6 pb-14">
+    <div class="bg-zinc-950 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-semibold text-amber-300">Track Your Order</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">
+          Enter your Order ID (e.g., <span class="text-zinc-200">LSR-123456</span> or <span class="text-zinc-200">#LSR-123456</span>) to check if it is Pending or Order Confirmed.
+        </p>
+      </div>
+
+      <form onsubmit="trackOrderById(event)" class="flex flex-col sm:flex-row gap-3">
+        <input
+          type="text"
+          id="track-order-input"
+          required
+          placeholder="Enter Order ID (e.g., LSR-123456)"
+          class="flex-1 px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:outline-none focus:border-amber-400"
+        />
+        <button
+          type="submit"
+          class="px-6 py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition"
+        >
+          Check Status
+        </button>
+      </form>
+
+      <div id="track-order-result" class="pt-2"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact-section" class="max-w-5xl mx-auto w-full px-4 sm:px-6 pb-16">
+    <div class="bg-zinc-950 border border-white/10 rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+      <div class="space-y-2">
+        <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Contact Us</span>
+        <h2 class="text-2xl font-semibold">Get in Touch with Lasora Fragrance</h2>
+        <p class="text-xs sm:text-sm text-zinc-400">
+          Have questions about decant availability, custom recommendations, or an existing order? Reach out directly via WhatsApp or Email.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs text-zinc-400">WhatsApp</p>
+            <p class="font-semibold text-white">+94 70 362 0050</p>
+          </div>
+          <a
+            href="https://wa.me/94703620050"
+            target="_blank"
+            rel="noopener"
+            class="px-4 py-2 rounded-xl bg-emerald-500 text-black font-bold text-xs hover:bg-emerald-400 transition"
+          >
+            Chat Now
+          </a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs text-zinc-400">Email</p>
+            <p class="font-semibold text-white">lasorafragrance@gmail.com</p>
+          </div>
+          <a
+            href="mailto:lasorafragrance@gmail.com"
+            class="px-4 py-2 rounded-xl bg-amber-400 text-black font-bold text-xs hover:bg-amber-300 transition"
+          >
+            Send Email
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+    <span id="footer-brand-copy">&copy; 2026 Lasora Fragrance. All rights reserved.</span>
   </footer>
 
-  <!-- CART DRAWER -->
-  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md bg-[#141313] h-full p-6 flex flex-col justify-between border-l border-stone-800 overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-stone-800">
-          <h3 class="text-2xl font-bold">Your Decant Bag</h3>
-          <button onclick="closeCart()" class="text-stone-400 hover:text-white text-xl">✕</button>
-        </div>
-        <div id="cart-items-list" class="mt-4 space-y-3"></div>
+  <!-- Cart & Checkout Drawer Modal -->
+  <div id="cart-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex justify-end">
+    <div class="bg-zinc-950 border-l border-white/15 w-full max-w-md h-full flex flex-col p-6 overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+        <h3 class="text-lg font-bold text-amber-300">Your Decant Cart</h3>
+        <button type="button" onclick="closeCart()" class="text-zinc-400 hover:text-white text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="pt-4 border-t border-stone-800 mt-6 space-y-3">
-        <input id="cust-name" type="text" placeholder="Your Full Name *" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
-        <input id="cust-phone" type="text" placeholder="Phone / WhatsApp Number" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
-        <input id="cust-email" type="email" placeholder="Your Email Address (for Confirmation Email)" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
-        <input id="cust-address" type="text" placeholder="Delivery City / Address *" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+      <div id="cart-items-container" class="space-y-3 flex-1"></div>
 
-        <!-- PAYMENT METHOD SELECTOR -->
-        <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-3 space-y-2">
-          <p class="text-[11px] uppercase tracking-wider text-[#d4af37] font-semibold">Select Payment Method</p>
-
-          <label class="flex items-center gap-2.5 text-xs text-stone-200 cursor-pointer">
-            <input type="radio" name="payment-method" value="Cash on Delivery" checked onchange="selectPaymentMethod(this.value)" class="accent-[#d4af37]" />
-            <span>Cash on Delivery</span>
-          </label>
-
-          <label class="flex items-center gap-2.5 text-xs text-stone-200 cursor-pointer">
-            <input type="radio" name="payment-method" value="Bank Transfer" onchange="selectPaymentMethod(this.value)" class="accent-[#d4af37]" />
-            <span>Bank Transfer</span>
-          </label>
-
-          <div id="payment-info-box" class="pt-2 border-t border-stone-800/80 text-xs"></div>
+      <div class="border-t border-white/10 pt-4 mt-4 space-y-2 text-sm">
+        <div class="flex justify-between text-zinc-400">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">Rs. 0</span>
         </div>
-
-        <div class="flex justify-between text-sm pt-1">
-          <span class="text-stone-400">Total (incl. Rs. 350 Delivery):</span>
-          <span id="cart-subtotal" class="font-bold text-[#d4af37]">Rs. 0</span>
+        <div class="flex justify-between text-zinc-400">
+          <span>Delivery Fee</span>
+          <span id="cart-delivery">Rs. 350</span>
         </div>
-
-        <p class="text-[11px] text-stone-400">Choose how you want to send your order:</p>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="placeOrder('whatsapp')" class="gold-btn py-3 rounded-xl text-xs">
-            Order via WhatsApp
-          </button>
-          <button onclick="placeOrder('email')" class="py-3 rounded-xl text-xs font-semibold bg-stone-800 text-[#d4af37] border border-[#d4af37]/50 hover:bg-[#d4af37] hover:text-black transition">
-            Order via Email
-          </button>
+        <div class="flex justify-between font-bold text-base text-amber-300 pt-1">
+          <span>Grand Total</span>
+          <span id="cart-grand-total">Rs. 350</span>
         </div>
       </div>
+
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="mt-5 space-y-3 border-t border-white/10 pt-4">
+        <p class="text-xs font-semibold text-amber-300 uppercase tracking-wider">Customer Details</p>
+
+        <input
+          type="text"
+          id="checkout-name"
+          required
+          placeholder="Full Name *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+        />
+
+        <input
+          type="tel"
+          id="checkout-phone"
+          required
+          placeholder="Phone / WhatsApp Number (e.g., 0771234567) *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+        />
+
+        <input
+          type="email"
+          id="checkout-email"
+          required
+          placeholder="Email Address (for confirmation email) *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+        />
+
+        <textarea
+          id="checkout-address"
+          rows="2"
+          required
+          placeholder="Delivery Address & City *"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+        ></textarea>
+
+        <select
+          id="checkout-payment"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+        >
+          <option value="Cash on Delivery">Cash on Delivery</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+
+        <p id="checkout-error" class="text-xs text-rose-400 hidden"></p>
+
+        <button
+          type="submit"
+          id="place-order-btn"
+          class="w-full py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition"
+        >
+          Place Order
+        </button>
+      </form>
     </div>
   </div>
 
-  <!-- ORDER CONFIRMED MODAL -->
-  <div id="order-confirmed-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-[#151414] border border-[#d4af37]/50 rounded-3xl p-6 text-center shadow-2xl">
-      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl font-bold">
-        ✓
+  <!-- Order Placed Success Modal -->
+  <div id="order-placed-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-white/15 rounded-2xl max-w-md w-full p-6 text-white space-y-4">
+      <h3 class="text-xl font-bold text-emerald-400">Order Placed Successfully!</h3>
+      <p class="text-xs text-zinc-400">Save your Order ID below to track your status anytime.</p>
+      <div class="p-3.5 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-between">
+        <span class="text-xs text-zinc-400">Order ID</span>
+        <span id="placed-order-id" class="text-sm font-bold text-amber-300"></span>
       </div>
-      <span class="inline-block text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
-        Order Confirmed
-      </span>
-      <h3 class="text-3xl font-bold text-white mb-1">Confirmed!</h3>
-      <p class="text-xs text-stone-400 mb-4">
-        Order <span id="conf-order-id" class="text-[#d4af37] font-semibold">#LSR-000000</span> (<span id="conf-payment" class="text-stone-200 font-medium">Cash on Delivery</span>) placed via <span id="conf-channel" class="text-white font-medium">WhatsApp</span>.
-      </p>
-
-      <pre id="conf-summary-box" class="text-left text-[11px] bg-stone-950 border border-stone-800 rounded-2xl p-3.5 text-stone-300 overflow-x-auto max-h-48 mb-4 whitespace-pre-wrap"></pre>
-
-      <div class="flex items-center justify-between text-sm bg-stone-900/80 px-4 py-2.5 rounded-xl border border-stone-800 mb-5">
-        <span class="text-stone-400">Total Amount:</span>
-        <span id="conf-total" class="font-bold text-[#d4af37]">Rs. 0</span>
-      </div>
-
-      <button onclick="closeOrderConfirmedModal()" class="w-full gold-btn py-3 rounded-xl text-sm">
-        Continue Browsing
+      <pre id="placed-order-summary" class="text-xs text-zinc-300 whitespace-pre-wrap font-sans bg-zinc-900/70 p-3.5 rounded-xl border border-white/10"></pre>
+      <button
+        type="button"
+        onclick="closeOrderPlacedModal()"
+        class="w-full py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition"
+      >
+        Done
       </button>
     </div>
   </div>
 
+  <!-- Customer Login & My Orders Modal -->
+  <div id="customer-portal-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-950 border border-white/15 rounded-2xl max-w-lg w-full p-6 text-white max-h-[90vh] overflow-y-auto relative">
+      <button
+        type="button"
+        onclick="closeCustomerPortal()"
+        aria-label="Close"
+        class="absolute top-4 right-4 text-zinc-400 hover:text-white text-2xl leading-none"
+      >
+        &times;
+      </button>
+
+      <div id="customer-auth-view">
+        <h3 class="text-xl font-bold text-amber-300 mb-1">Customer Account</h3>
+        <p class="text-xs text-zinc-400 mb-4">
+          Login to view all your orders and live status. You can also place orders without logging in.
+        </p>
+
+        <div class="flex gap-2 mb-4">
+          <button
+            id="tab-login-btn"
+            type="button"
+            onclick="switchAuthTab('login')"
+            class="flex-1 py-2 rounded-xl text-xs font-semibold bg-amber-400 text-black"
+          >
+            Login
+          </button>
+          <button
+            id="tab-signup-btn"
+            type="button"
+            onclick="switchAuthTab('signup')"
+            class="flex-1 py-2 rounded-xl text-xs font-semibold bg-zinc-900 text-zinc-300 border border-white/10"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <form id="customer-auth-form" onsubmit="handleCustomerAuth(event)" class="space-y-3">
+          <div id="signup-name-wrap" class="hidden">
+            <label for="cust-auth-name" class="block text-xs text-zinc-400 mb-1">Full Name</label>
+            <input
+              type="text"
+              id="cust-auth-name"
+              placeholder="Kasun Perera"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="cust-auth-email" class="block text-xs text-zinc-400 mb-1">Email Address</label>
+            <input
+              type="email"
+              id="cust-auth-email"
+              required
+              placeholder="you@example.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="cust-auth-password" class="block text-xs text-zinc-400 mb-1">Password (min 6 characters)</label>
+            <input
+              type="password"
+              id="cust-auth-password"
+              required
+              minlength="6"
+              placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
+          <p id="cust-auth-error" class="text-xs text-rose-400 hidden"></p>
+
+          <button
+            type="submit"
+            id="cust-auth-submit"
+            class="w-full py-3 rounded-xl bg-amber-400 text-black font-semibold text-sm hover:bg-amber-300 transition"
+          >
+            Login
+          </button>
+        </form>
+      </div>
+
+      <div id="customer-orders-view" class="hidden">
+        <div class="flex items-center justify-between gap-2 mb-4 pr-6">
+          <div>
+            <h3 class="text-lg font-bold text-amber-300">My Orders</h3>
+            <p id="cust-logged-email" class="text-xs text-zinc-400"></p>
+          </div>
+          <button
+            type="button"
+            onclick="logoutCustomer()"
+            class="px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-900 border border-white/10 text-zinc-300 hover:text-rose-400"
+          >
+            Logout
+          </button>
+        </div>
+
+        <div id="customer-orders-list" class="space-y-3">
+          <p class="text-xs text-zinc-400">Loading your orders...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="assets/js/app.js"></script>
-  <script>
-    renderProducts("featured-products", "All", "", 3);
-  </script>
+  <script src="assets/js/customer-auth.js"></script>
 </body>
 </html>
