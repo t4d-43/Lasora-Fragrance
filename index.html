@@ -6,28 +6,49 @@
   <title>Lasora Fragrance | Luxury Perfume Decants</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" type="image/png" href="assets/images/lasora-logo.png" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body id="home" class="bg-black text-white min-h-screen flex flex-col">
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-black/85 backdrop-blur-md border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#home" class="flex items-center gap-2.5">
-        <span id="nav-brand-name" class="text-base sm:text-lg tracking-widest text-amber-300">LASORA FRAGRANCE</span>
+  <header class="sticky top-0 z-40 bg-black/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo + Name Combined -->
+      <a href="#home" class="lasora-brand-logo group shrink-0" aria-label="Lasora Fragrance Home">
+        <img
+          src="assets/images/lasora-logo.png"
+          alt="Lasora Fragrance Logo"
+          class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        />
+        <div class="flex flex-col leading-none">
+          <span
+            id="nav-brand-name"
+            style="font-family: 'Playfair Display', Georgia, serif;"
+            class="text-lg sm:text-2xl font-bold tracking-[0.18em] text-amber-300 group-hover:text-amber-200 transition"
+          >
+            LASORA FRAGRANCE
+          </span>
+          <span class="text-[9px] sm:text-[10px] tracking-[0.28em] text-zinc-400 uppercase mt-1 font-medium">
+            Luxury Pocket Decants
+          </span>
+        </div>
       </a>
 
-      <nav class="flex items-center gap-5 text-sm text-zinc-300">
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
         <a href="#home" class="hover:text-amber-300 transition">Home</a>
         <a href="#our-products" class="hover:text-amber-300 transition">Our Products</a>
         <a href="#our-process" class="hover:text-amber-300 transition">Our Process</a>
         <a href="#contact-section" class="hover:text-amber-300 transition">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2.5 shrink-0">
         <button
           id="customer-auth-btn"
           type="button"

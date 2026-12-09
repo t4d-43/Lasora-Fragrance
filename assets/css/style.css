@@ -253,3 +253,40 @@ footer {
   font-size: 12px;
   color: #78716c;
 }
+/* =========================================================
+   LASORA FRAGRANCE - LUXURY BRAND LOGO & HEADER TITLE
+   ========================================================= */
+.lasora-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  user-select: none;
+}
+
+.lasora-brand-logo img {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 16px rgba(245, 158, 11, 0.35));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.lasora-brand-logo:hover img {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 22px rgba(245, 158, 11, 0.5));
+}
+
+#nav-brand-name {
+  text-shadow: 0 2px 14px rgba(245, 158, 11, 0.25);
+}
+
+@media (max-width: 640px) {
+  .lasora-brand-logo {
+    gap: 10px;
+  }
+  .lasora-brand-logo img {
+    height: 46px;
+  }
+}

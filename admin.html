@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel - Lasora Fragrance</title>
+  <link rel="icon" type="image/png" href="assets/images/lasora-logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -11,9 +12,15 @@
 <body class="bg-black text-white min-h-screen selection:bg-amber-400 selection:text-black">
   <!-- PIN Lock Screen -->
   <div id="admin-lock-screen" class="max-w-md mx-auto mt-16 bg-zinc-950 border border-white/15 rounded-3xl p-6 sm:p-8 space-y-4">
-    <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Lasora Fragrance</span>
-    <h1 class="text-2xl font-bold mt-1">Admin Access</h1>
-    <p class="text-xs text-zinc-400 mt-1">Enter Owner or Staff PIN to manage orders and decants.</p>
+    <div class="lasora-logo-lockscreen">
+      <img src="assets/images/lasora-logo.png" alt="Lasora Fragrance Logo" />
+    </div>
+
+    <div class="text-center">
+      <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Lasora Fragrance</span>
+      <h1 class="text-2xl font-bold mt-1">Admin Access</h1>
+      <p class="text-xs text-zinc-400 mt-1">Enter Owner or Staff PIN to manage orders and decants.</p>
+    </div>
 
     <form id="admin-pin-form" onsubmit="handleAdminPinLogin(event)" class="space-y-3 pt-1">
       <input
@@ -41,9 +48,14 @@
   <!-- Admin Dashboard (Hidden until PIN verified) -->
   <div id="admin-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-amber-300">Lasora Fragrance - Admin Dashboard</h1>
-        <p id="admin-role-badge" class="text-xs text-zinc-400 mt-1"></p>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="lasora-brand-logo" aria-label="Lasora Fragrance Home">
+          <img src="assets/images/lasora-logo.png" alt="Lasora Fragrance Logo" />
+        </a>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-amber-300">Admin Dashboard</h1>
+          <p id="admin-role-badge" class="text-xs text-zinc-400 mt-0.5"></p>
+        </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-3">
