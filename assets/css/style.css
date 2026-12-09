@@ -1,0 +1,255 @@
+﻿* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #070709;
+  color: #f5f5f4;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Luxury Serif Brand & Headings */
+#nav-brand-name,
+h1,
+h2,
+h3 {
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+#nav-brand-name {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  color: #eab308;
+}
+
+/* Header & Navigation */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(7, 7, 9, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(234, 179, 8, 0.16);
+}
+
+header > div {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #d6d3d1;
+}
+
+nav a:hover {
+  color: #facc15;
+}
+
+/* Layout Containers */
+section,
+footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 44px 24px;
+}
+
+#track-order-section {
+  max-width: 880px;
+}
+
+/* Luxury Pill Badge */
+.luxury-pill {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #facc15;
+  background: rgba(234, 179, 8, 0.08);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+}
+
+/* Cards & Boxes */
+.bg-zinc-950,
+.bg-zinc-900,
+.bg-zinc-900\/80,
+.bg-zinc-900\/60 {
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.95) 0%, rgba(12, 12, 15, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+}
+
+.p-6,
+.sm\:p-8 {
+  padding: 28px;
+}
+
+.p-5 {
+  padding: 22px;
+}
+
+.p-4 {
+  padding: 18px;
+}
+
+/* Grids */
+#products-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 22px;
+}
+
+/* Buttons */
+button,
+a.px-6 {
+  cursor: pointer;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.bg-amber-400 {
+  background-color: #eab308;
+  color: #09090b;
+  border: 1px solid #eab308;
+}
+
+.bg-amber-400:hover {
+  background-color: #facc15;
+  border-color: #facc15;
+}
+
+.filter-btn {
+  background-color: #111115;
+  color: #d6d3d1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.filter-btn:hover {
+  border-color: #eab308;
+  color: #facc15;
+}
+
+.filter-btn.active-filter {
+  background-color: #eab308;
+  color: #09090b;
+  border-color: #eab308;
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  width: 100%;
+  background-color: #0b0b0e;
+  color: #f5f5f4;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #eab308;
+}
+
+/* Images */
+img {
+  display: block;
+  max-width: 100%;
+  border-radius: 14px;
+}
+
+/* Modals */
+.hidden {
+  display: none !important;
+}
+
+.fixed.inset-0 {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.84);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.fixed.inset-0 > div {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Colors & Text Helpers */
+.text-amber-300,
+.text-amber-300\/90 {
+  color: #facc15;
+}
+
+.text-emerald-400,
+.text-emerald-300 {
+  color: #34d399;
+}
+
+.text-rose-400,
+.text-rose-300 {
+  color: #fb7185;
+}
+
+.text-zinc-400,
+.text-zinc-500 {
+  color: #a8a29e;
+}
+
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+  font-size: 12px;
+  color: #78716c;
+}

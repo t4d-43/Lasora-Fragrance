@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Decants | Lasora Fragrance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#0c0b0b]/90 backdrop-blur-md border-b border-stone-800/80">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl md:text-3xl font-serif-luxury font-bold tracking-wider gold-gradient-text">
+        LASORA FRAGRANCE
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm text-stone-300">
+        <a href="index.html" class="hover:text-[#d4af37] transition">Home</a>
+        <a href="shop.html" class="text-[#d4af37] font-medium">Decants Shop</a>
+        <a href="about.html" class="hover:text-[#d4af37] transition">Our Process</a>
+        <a href="contact.html" class="hover:text-[#d4af37] transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button onclick="openCart()" class="relative px-4 py-2 rounded-full border border-[#d4af37]/50 text-xs font-medium text-[#d4af37] hover:bg-[#d4af37] hover:text-black transition">
+          Bag (<span class="cart-count-badge">0</span>)
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-stone-300 p-2 border border-stone-800 rounded-lg">☰</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-[#151414] border-b border-stone-800 px-4 py-4 space-y-3 text-sm">
+      <a href="index.html" class="block text-stone-300">Home</a>
+      <a href="shop.html" class="block text-[#d4af37]">Decants Shop</a>
+      <a href="about.html" class="block text-stone-300">Our Process</a>
+      <a href="contact.html" class="block text-stone-300">Contact</a>
+    </div>
+  </header>
+
+  <!-- SHOP HEADER & FILTERS -->
+  <section class="max-w-6xl mx-auto px-4 py-12">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h1 class="text-4xl md:text-5xl font-bold mb-3">5ml & 10ml Decant Menu</h1>
+      <p class="text-stone-400 text-sm">Every decant is priced at Rs. 1,000 or below. Select your preferred bottle size and order directly via WhatsApp or Email.</p>
+    </div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8 bg-[#151414] p-4 rounded-2xl border border-stone-800">
+      <div class="flex flex-wrap gap-2" id="category-filters">
+        <button onclick="setFilter('All', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs bg-[#d4af37] text-black font-semibold">All</button>
+        <button onclick="setFilter('Men', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs bg-stone-800 text-stone-300">Men</button>
+        <button onclick="setFilter('Women', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs bg-stone-800 text-stone-300">Women</button>
+        <button onclick="setFilter('Unisex', this)" class="filter-btn px-4 py-1.5 rounded-full text-xs bg-stone-800 text-stone-300">Unisex</button>
+      </div>
+
+      <input id="search-input" oninput="handleSearch()" type="text" placeholder="Search perfume or notes (e.g. Vanilla, Oud)..." class="w-full md:w-72 bg-stone-900 border border-stone-700 rounded-full px-4 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+    </div>
+
+    <div id="shop-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- TRACK ORDER STATUS -->
+  <section class="pt-4 max-w-6xl mx-auto px-4">
+    <div class="bg-[#151414] border border-stone-800 rounded-2xl p-5">
+      <h3 class="text-2xl font-bold text-white mb-1">Track Your Order</h3>
+      <p class="text-xs text-stone-400 mb-4">Enter your Order ID (e.g., LSR-123456) to check if it is Pending or Order Confirmed.</p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input id="track-order-input" type="text" placeholder="Enter Order ID (e.g. LSR-123456)" class="flex-1 bg-stone-900 border border-stone-700 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+        <button onclick="trackOrderById()" class="gold-btn px-6 py-2.5 rounded-xl text-xs">Check Status</button>
+      </div>
+      <div id="track-order-result" class="mt-3"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 text-center text-xs text-stone-500 border-t border-stone-800/60 mt-12">
+    <p class="font-serif-luxury text-lg text-[#d4af37] mb-2">LASORA FRAGRANCE</p>
+    <p>© 2026 Lasora Fragrance Sri Lanka. All Rights Reserved. <a href="admin.html" class="text-stone-600 hover:text-[#d4af37] ml-2">Admin</a></p>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-[#141313] h-full p-6 flex flex-col justify-between border-l border-stone-800 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+          <h3 class="text-2xl font-bold">Your Decant Bag</h3>
+          <button onclick="closeCart()" class="text-stone-400 hover:text-white text-xl">✕</button>
+        </div>
+        <div id="cart-items-list" class="mt-4 space-y-3"></div>
+      </div>
+
+      <div class="pt-4 border-t border-stone-800 mt-6 space-y-3">
+        <input id="cust-name" type="text" placeholder="Your Full Name *" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+        <input id="cust-phone" type="text" placeholder="Phone / WhatsApp Number" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+        <input id="cust-email" type="email" placeholder="Your Email Address (for Confirmation Email)" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+        <input id="cust-address" type="text" placeholder="Delivery City / Address *" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#d4af37]" />
+
+        <!-- PAYMENT METHOD SELECTOR -->
+        <div class="bg-stone-900/70 border border-stone-800 rounded-xl p-3 space-y-2">
+          <p class="text-[11px] uppercase tracking-wider text-[#d4af37] font-semibold">Select Payment Method</p>
+
+          <label class="flex items-center gap-2.5 text-xs text-stone-200 cursor-pointer">
+            <input type="radio" name="payment-method" value="Cash on Delivery" checked onchange="selectPaymentMethod(this.value)" class="accent-[#d4af37]" />
+            <span>Cash on Delivery</span>
+          </label>
+
+          <label class="flex items-center gap-2.5 text-xs text-stone-200 cursor-pointer">
+            <input type="radio" name="payment-method" value="Bank Transfer" onchange="selectPaymentMethod(this.value)" class="accent-[#d4af37]" />
+            <span>Bank Transfer</span>
+          </label>
+
+          <div id="payment-info-box" class="pt-2 border-t border-stone-800/80 text-xs"></div>
+        </div>
+
+        <div class="flex justify-between text-sm pt-1">
+          <span class="text-stone-400">Total (incl. Rs. 350 Delivery):</span>
+          <span id="cart-subtotal" class="font-bold text-[#d4af37]">Rs. 0</span>
+        </div>
+
+        <p class="text-[11px] text-stone-400">Choose how you want to send your order:</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="placeOrder('whatsapp')" class="gold-btn py-3 rounded-xl text-xs">
+            Order via WhatsApp
+          </button>
+          <button onclick="placeOrder('email')" class="py-3 rounded-xl text-xs font-semibold bg-stone-800 text-[#d4af37] border border-[#d4af37]/50 hover:bg-[#d4af37] hover:text-black transition">
+            Order via Email
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER CONFIRMED MODAL -->
+  <div id="order-confirmed-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#151414] border border-[#d4af37]/50 rounded-3xl p-6 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl font-bold">
+        ✓
+      </div>
+      <span class="inline-block text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+        Order Confirmed
+      </span>
+      <h3 class="text-3xl font-bold text-white mb-1">Confirmed!</h3>
+      <p class="text-xs text-stone-400 mb-4">
+        Order <span id="conf-order-id" class="text-[#d4af37] font-semibold">#LSR-000000</span> (<span id="conf-payment" class="text-stone-200 font-medium">Cash on Delivery</span>) placed via <span id="conf-channel" class="text-white font-medium">WhatsApp</span>.
+      </p>
+
+      <pre id="conf-summary-box" class="text-left text-[11px] bg-stone-950 border border-stone-800 rounded-2xl p-3.5 text-stone-300 overflow-x-auto max-h-48 mb-4 whitespace-pre-wrap"></pre>
+
+      <div class="flex items-center justify-between text-sm bg-stone-900/80 px-4 py-2.5 rounded-xl border border-stone-800 mb-5">
+        <span class="text-stone-400">Total Amount:</span>
+        <span id="conf-total" class="font-bold text-[#d4af37]">Rs. 0</span>
+      </div>
+
+      <button onclick="closeOrderConfirmedModal()" class="w-full gold-btn py-3 rounded-xl text-sm">
+        Continue Browsing
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    let currentCategory = "All";
+    function setFilter(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.className = "filter-btn px-4 py-1.5 rounded-full text-xs bg-stone-800 text-stone-300";
+      });
+      btn.className = "filter-btn px-4 py-1.5 rounded-full text-xs bg-[#d4af37] text-black font-semibold";
+      handleSearch();
+    }
+    function handleSearch() {
+      const q = document.getElementById("search-input").value;
+      renderProducts("shop-products-grid", currentCategory, q);
+    }
+    renderProducts("shop-products-grid", "All", "");
+  </script>
+</body>
+</html>
