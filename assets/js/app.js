@@ -25,6 +25,12 @@ let activeCategory = "All";
 let cart = [];
 let adminRole = null;
 
+function isOwnerAdmin() {
+  return adminRole === "Owner (Full Control)";
+}
+
+window.isOwnerAdmin = isOwnerAdmin;
+
 function sbHeaders(extra = {}) {
   return {
     "Content-Type": "application/json",
@@ -509,7 +515,7 @@ async function sendOrderConfirmationEmail(order) {
 }
 
 // =========================================================
-// ADMIN AUTH & ORDER CONFIRMATION
+// ADMIN AUTH, ORDER CONFIRMATION, ORDER DELETE & AUTO-LOCK
 // =========================================================
 function handleAdminPinLogin(event) {
   event.preventDefault();
@@ -520,7 +526,7 @@ function handleAdminPinLogin(event) {
   if (entered === STORE_CONFIG.ownerPin) {
     adminRole = "Owner (Full Control)";
   } else if (entered === STORE_CONFIG.staffPin) {
-    adminRole = "Staff (Order Confirm)";
+    adminRole = "Staff (Add Decant & Confirm Order)";
   } else {
     if (errEl) {
       errEl.textContent = "Invalid PIN. Please try again.";
@@ -544,13 +550,17 @@ function showAdminDashboard() {
   }
 }
 
-function logoutAdmin() {
+function lockAdminImmediately() {
   adminRole = null;
   sessionStorage.removeItem("lasora_admin_role");
   document.getElementById("admin-dashboard")?.classList.add("hidden");
   document.getElementById("admin-lock-screen")?.classList.remove("hidden");
   const pinInput = document.getElementById("admin-pin-input");
   if (pinInput) pinInput.value = "";
+}
+
+function logoutAdmin() {
+  lockAdminImmediately();
 }
 
 async function loadAdminOrders() {
@@ -570,6 +580,8 @@ async function loadAdminOrders() {
       container.innerHTML = `<p class="text-xs text-zinc-400">No orders yet.</p>`;
       return;
     }
+
+    const canDeleteOrders = isOwnerAdmin();
 
     container.innerHTML = orders
       .map((o) => {
@@ -593,11 +605,20 @@ async function loadAdminOrders() {
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
               <span class="text-sm font-bold text-amber-300">${escapeText(o.payment_method || "")} • ${formatMoney(o.grand_total)}</span>
-              ${
-                !isConfirmed
-                  ? `<button type="button" onclick="confirmOrderByAdmin('${escapeText(o.id)}')" class="px-4 py-2 rounded-xl bg-emerald-400 text-black font-bold text-xs hover:bg-emerald-300 transition">Confirm Order &amp; Send Email</button>`
-                  : `<span class="text-xs text-emerald-400 font-semibold">Confirmed</span>`
-              }
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${
+                  !isConfirmed
+                    ? `<button type="button" onclick="confirmOrderByAdmin('${escapeText(o.id)}')" class="px-4 py-2 rounded-xl bg-emerald-400 text-black font-bold text-xs hover:bg-emerald-300 transition">Confirm Order &amp; Send Email</button>`
+                    : `<span class="text-xs text-emerald-400 font-semibold">Confirmed</span>`
+                }
+
+                ${
+                  canDeleteOrders
+                    ? `<button type="button" onclick="deleteOrderByAdmin('${escapeText(o.id)}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white font-bold text-xs transition">Delete Order</button>`
+                    : ""
+                }
+              </div>
             </div>
           </div>`;
       })
@@ -642,14 +663,59 @@ async function confirmOrderByAdmin(orderId) {
   }
 }
 
+async function deleteOrderByAdmin(orderId) {
+  if (!isOwnerAdmin()) {
+    alert("Only the Owner can delete customer orders.");
+    return;
+  }
+  if (!orderId) return;
+  if (!confirm(`Delete customer order #${orderId}? This cannot be undone.`)) return;
+
+  try {
+    const res = await fetch(
+      `${STORE_CONFIG.supabaseUrl}/rest/v1/orders?id=eq.${encodeURIComponent(orderId)}`,
+      {
+        method: "DELETE",
+        headers: sbHeaders({ Prefer: "return=minimal" })
+      }
+    );
+
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.message || "Failed to delete order.");
+    }
+
+    alert(`Order #${orderId} deleted.`);
+    await loadAdminOrders();
+  } catch (err) {
+    alert(err.message || "Error deleting order.");
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initEmailJS();
   loadCart();
   loadProducts();
 
-  const savedRole = sessionStorage.getItem("lasora_admin_role");
-  if (savedRole && document.getElementById("admin-lock-screen")) {
-    adminRole = savedRole;
-    showAdminDashboard();
+  if (document.getElementById("admin-lock-screen")) {
+    lockAdminImmediately();
   }
+
+  window.addEventListener("pagehide", () => {
+    if (document.getElementById("admin-lock-screen")) {
+      lockAdminImmediately();
+    }
+  });
+
+  window.addEventListener("popstate", () => {
+    if (document.getElementById("admin-lock-screen")) {
+      lockAdminImmediately();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && document.getElementById("admin-lock-screen")) {
+      lockAdminImmediately();
+    }
+  });
 });
