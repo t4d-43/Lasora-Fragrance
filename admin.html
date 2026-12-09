@@ -3,224 +3,127 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel — Lasora Fragrance</title>
+  <title>Admin Panel | Lasora Fragrance</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
-<body class="bg-black text-white min-h-screen p-4 sm:p-8 selection:bg-amber-400 selection:text-black">
+<body>
 
-  <!-- PIN Lock Screen -->
-  <div id="admin-lock-screen" class="max-w-md mx-auto mt-16 bg-zinc-950 border border-white/15 rounded-3xl p-6 sm:p-8 space-y-4">
+  <header class="sticky top-0 z-40 bg-[#0c0b0b]/90 backdrop-blur-md border-b border-stone-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl md:text-3xl font-serif-luxury font-bold tracking-wider gold-gradient-text">
+        LASORA FRAGRANCE
+      </a>
+      <nav class="flex items-center gap-6 text-sm text-stone-300">
+        <a href="index.html" class="hover:text-[#d4af37] transition">Home</a>
+        <a href="shop.html" class="hover:text-[#d4af37] transition">Decants Shop</a>
+        <a href="admin.html" class="text-[#d4af37] font-medium">Admin Panel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 space-y-10">
     <div>
-      <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Lasora Fragrance</span>
-      <h1 class="text-2xl font-bold mt-1">Admin Access</h1>
-      <p class="text-xs text-zinc-400 mt-1">Enter Owner or Staff PIN to manage orders and decants.</p>
+      <p class="text-xs uppercase tracking-widest text-[#d4af37] mb-1">Lasora Team Portal</p>
+      <h1 class="text-4xl font-bold">Order & Decant Management</h1>
+      <p class="text-xs text-stone-400 mt-1">Staff PIN confirms incoming orders. Owner PIN also adds decants and manages stock.</p>
     </div>
 
-    <form id="admin-pin-form" onsubmit="handleAdminPinLogin(event)" class="space-y-3">
-      <input
-        type="password"
-        id="admin-pin-input"
-        required
-        placeholder="Enter PIN"
-        class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm focus:outline-none focus:border-amber-400"
-      />
-      <p id="admin-pin-error" class="text-xs text-rose-400 hidden"></p>
-      <button
-        type="submit"
-        class="w-full py-3 rounded-xl bg-amber-400 text-black font-bold text-sm hover:bg-amber-300 transition"
-      >
-        Unlock Admin Panel
+    <!-- PIN LOGIN -->
+    <div id="admin-login-box" class="bg-[#151414] border border-stone-800 rounded-2xl p-6 max-w-md space-y-4">
+      <h2 class="text-2xl font-bold text-white">Enter Access PIN</h2>
+      <p class="text-xs text-stone-400">Enter your Owner PIN or Staff PIN to continue.</p>
+      <input id="admin-pin-input" type="password" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdminPanel()" class="w-full bg-stone-900 border border-stone-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#d4af37]" />
+      <p id="admin-pin-error" class="text-xs text-rose-400"></p>
+      <button onclick="unlockAdminPanel()" class="w-full gold-btn py-3 rounded-xl text-sm">
+        Unlock Panel
       </button>
-    </form>
-
-    <div class="pt-2 text-center">
-      <a href="index.html" class="text-xs text-zinc-400 hover:text-amber-300">&larr; Back to Storefront</a>
-    </div>
-  </div>
-
-  <!-- Admin Dashboard (Hidden until PIN verified) -->
-  <div id="admin-dashboard" class="hidden max-w-7xl mx-auto space-y-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-amber-300">Lasora Fragrance — Admin Dashboard</h1>
-        <p id="admin-role-badge" class="text-xs text-zinc-400 mt-1"></p>
-      </div>
-      <div class="flex items-center gap-3">
-        <button
-          type="button"
-          onclick="loadAdminOrders()"
-          class="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-900 border border-white/15 hover:border-amber-400 transition"
-        >
-          Refresh Orders
-        </button>
-        <a
-          href="index.html"
-          class="px-4 py-2 rounded-xl text-xs font-semibold bg-zinc-900 border border-white/15 hover:border-amber-400 transition"
-        >
-          View Store
-        </a>
-        <button
-          type="button"
-          onclick="logoutAdmin()"
-          class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition"
-        >
-          Lock
-        </button>
-      </div>
     </div>
 
-    <!-- Orders Management -->
-    <section class="bg-zinc-950 border border-white/10 rounded-2xl p-5 space-y-4">
-      <h2 class="text-lg font-bold text-white">Customer Orders</h2>
-      <div id="admin-orders-list" class="space-y-4">
-        <p class="text-xs text-zinc-400">Loading orders...</p>
-      </div>
-    </section>
-
-    <!-- Decant Catalog Manager (Add / Delete - Max Rs. 8,000) -->
-    <section id="admin-decants-section" class="bg-zinc-950 border border-white/10 rounded-2xl p-5 text-white space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
-        <div>
-          <h2 class="text-lg font-bold text-amber-300">Decant Catalog Manager</h2>
-          <p class="text-xs text-zinc-400">Add new 5ml &amp; 10ml decants (Max Rs. 8,000) or delete existing decants.</p>
-        </div>
-        <button
-          type="button"
-          onclick="loadAdminDecants()"
-          class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-900 border border-white/15 text-zinc-200 hover:border-amber-400 transition"
-        >
-          Refresh Decants
-        </button>
-      </div>
-
-      <form id="add-decant-form" onsubmit="handleAddDecant(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-zinc-900/60 border border-white/10 rounded-2xl p-4">
-        <div>
-          <label for="decant-name" class="block text-xs text-zinc-400 mb-1">Perfume / Decant Name *</label>
-          <input
-            type="text"
-            id="decant-name"
-            required
-            placeholder="e.g., Creed Aventus Inspired"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          />
+    <!-- DASHBOARD -->
+    <div id="admin-dashboard-box" class="hidden space-y-10">
+      <!-- ORDERS DASHBOARD -->
+      <section class="bg-[#151414] border border-stone-800 rounded-2xl p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap border-b border-stone-800 pb-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-2xl font-bold text-white">Incoming Orders</h2>
+              <span id="admin-role-badge" class="text-[11px] px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">
+                Staff Access
+              </span>
+            </div>
+            <p class="text-xs text-stone-400">Click "Confirm Order" when you verify a customer order.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="fetchOrdersFromCloud()" class="px-3.5 py-2 rounded-xl text-xs bg-stone-800 text-stone-200 hover:bg-stone-700 transition">
+              Refresh Orders
+            </button>
+            <button onclick="lockAdminPanel()" class="px-3.5 py-2 rounded-xl text-xs bg-stone-900 text-rose-400 border border-stone-800 hover:border-rose-500/40 transition">
+              Lock
+            </button>
+          </div>
         </div>
 
-        <div>
-          <label for="decant-category" class="block text-xs text-zinc-400 mb-1">Category *</label>
-          <select
-            id="decant-category"
-            required
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          >
+        <div id="orders-history-list" class="space-y-3"></div>
+      </section>
+
+      <!-- OWNER ADD NEW DECANT -->
+      <section id="owner-add-decant-section" class="hidden bg-[#151414] border border-stone-800 rounded-2xl p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Add New Perfume Decant (Database)</h2>
+        <form onsubmit="addDecantToDatabase(event)" class="grid sm:grid-cols-2 gap-4">
+          <input id="new-prod-name" type="text" required placeholder="Perfume Name (e.g. Creed Aventus Type)" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+          <select id="new-prod-category" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white">
             <option value="Men">Men</option>
             <option value="Women">Women</option>
             <option value="Unisex" selected>Unisex</option>
           </select>
-        </div>
+          <input id="new-prod-5ml" type="number" required min="100" max="1000" placeholder="5ml Price (Rs.)" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+          <input id="new-prod-10ml" type="number" required min="100" max="1000" placeholder="10ml Price (Rs. ≤ 1,000)" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+          <input id="new-prod-notes" type="text" required placeholder="Fragrance Notes (e.g. Pineapple, Bergamot, Musk)" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+          <input id="new-prod-badge" type="text" placeholder="Badge (e.g. New Arrival, Hot)" class="bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+          <input id="new-prod-image" type="url" placeholder="Image URL (optional)" class="sm:col-span-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
+          <textarea id="new-prod-desc" rows="2" required placeholder="Short description of the decant..." class="sm:col-span-2 bg-stone-900 border border-stone-700 rounded-xl px-3.5 py-2.5 text-xs text-white"></textarea>
+          <button type="submit" class="sm:col-span-2 gold-btn py-3 rounded-xl text-xs">
+            Save Decant to Database
+          </button>
+        </form>
+      </section>
 
-        <div>
-          <label for="decant-price-5ml" class="block text-xs text-zinc-400 mb-1">5ml Price (Rs. 1 – 8,000) *</label>
-          <input
-            type="number"
-            id="decant-price-5ml"
-            required
-            min="1"
-            max="8000"
-            step="1"
-            placeholder="e.g., 1450"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          />
-        </div>
+      <!-- DECANTS STOCK LIST -->
+      <section class="bg-[#151414] border border-stone-800 rounded-2xl p-6 space-y-4">
+        <h2 class="text-2xl font-bold text-white">Decants Menu & Stock</h2>
+        <div id="admin-products-list" class="space-y-2.5"></div>
+      </section>
+    </div>
+  </main>
 
-        <div>
-          <label for="decant-price-10ml" class="block text-xs text-zinc-400 mb-1">10ml Price (Rs. 1 – 8,000) *</label>
-          <input
-            type="number"
-            id="decant-price-10ml"
-            required
-            min="1"
-            max="8000"
-            step="1"
-            placeholder="e.g., 2700"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          />
-        </div>
-
-        <div>
-          <label for="decant-notes" class="block text-xs text-zinc-400 mb-1">Fragrance Notes *</label>
-          <input
-            type="text"
-            id="decant-notes"
-            required
-            placeholder="e.g., Pineapple, Bergamot, Oakmoss & Musk"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          />
-        </div>
-
-        <div>
-          <label for="decant-badge" class="block text-xs text-zinc-400 mb-1">Badge</label>
-          <input
-            type="text"
-            id="decant-badge"
-            value="Decant"
-            placeholder="Best Seller / Luxury / Decant"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          />
-        </div>
-
-        <div class="md:col-span-2">
-          <label for="decant-image" class="block text-xs text-zinc-400 mb-1">Image URL *</label>
-          <input
-            type="url"
-            id="decant-image"
-            required
-            placeholder="https://images.unsplash.com/..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          />
-        </div>
-
-        <div class="md:col-span-2">
-          <label for="decant-description" class="block text-xs text-zinc-400 mb-1">Description *</label>
-          <textarea
-            id="decant-description"
-            rows="2"
-            required
-            placeholder="Freshly decanted from original sealed bottle..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-sm focus:outline-none focus:border-amber-400"
-          ></textarea>
-        </div>
-
-        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
-          <label class="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
-            <input type="checkbox" id="decant-in-stock" checked class="rounded accent-amber-400" />
-            In Stock
-          </label>
-
-          <div class="flex items-center gap-3">
-            <span id="decant-status-msg" class="text-xs text-zinc-400"></span>
-            <button
-              type="submit"
-              id="add-decant-btn"
-              class="px-5 py-2.5 rounded-xl bg-amber-400 text-black font-semibold text-sm hover:bg-amber-300 transition"
-            >
-              + Add Decant
-            </button>
-          </div>
-        </div>
-      </form>
-
-      <div>
-        <h3 class="text-sm font-semibold text-zinc-200 mb-3">Existing Decants</h3>
-        <div id="admin-decants-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <p class="text-xs text-zinc-400">Loading decants...</p>
-        </div>
+  <!-- ORDER CONFIRMED MODAL -->
+  <div id="order-confirmed-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#151414] border border-[#d4af37]/50 rounded-3xl p-6 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-2xl font-bold">
+        ✓
       </div>
-    </section>
+      <span class="inline-block text-[11px] uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-2">
+        Order Confirmed
+      </span>
+      <h3 class="text-3xl font-bold text-white mb-1">Confirmed!</h3>
+      <p class="text-xs text-stone-400 mb-4">
+        Order <span id="conf-order-id" class="text-[#d4af37] font-semibold">#LSR-000000</span> (<span id="conf-payment" class="text-stone-200 font-medium">Cash on Delivery</span>) placed via <span id="conf-channel" class="text-white font-medium">WhatsApp</span>.
+      </p>
+
+      <pre id="conf-summary-box" class="text-left text-[11px] bg-stone-950 border border-stone-800 rounded-2xl p-3.5 text-stone-300 overflow-x-auto max-h-48 mb-4 whitespace-pre-wrap"></pre>
+
+      <div class="flex items-center justify-between text-sm bg-stone-900/80 px-4 py-2.5 rounded-xl border border-stone-800 mb-5">
+        <span class="text-stone-400">Total Amount:</span>
+        <span id="conf-total" class="font-bold text-[#d4af37]">Rs. 0</span>
+      </div>
+
+      <button onclick="closeOrderConfirmedModal()" class="w-full gold-btn py-3 rounded-xl text-sm">
+        Done
+      </button>
+    </div>
   </div>
 
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/admin-decants.js"></script>
 </body>
 </html>
