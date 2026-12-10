@@ -7,7 +7,7 @@ const STORE_CONFIG = {
   orderEmail: "lasorafragrance@gmail.com",
   currency: "Rs.",
   deliveryFee: 350,
-  maxDecantPrice: 8000,
+  maxDecantPrice: 88000,
   ownerPin: "0088",
   staffPin: "0131",
   supabaseUrl: "https://vvxvnvmoshlcivfexllh.supabase.co",

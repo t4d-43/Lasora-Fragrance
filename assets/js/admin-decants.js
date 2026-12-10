@@ -2,7 +2,7 @@
 // LASORA FRAGRANCE - ADMIN DECANTS (STRICT OWNER PERMISSIONS)
 // =========================================================
 (function () {
-  const MAX_DECANT_PRICE = 8000;
+  const MAX_DECANT_PRICE = 88000;
   const OWNER_ROLE_LABEL = "Owner (Full Control)";
   let cachedAdminDecants = [];
   let editingDecantId = null;
@@ -124,7 +124,7 @@
                   type="number"
                   id="edit-decant-price-5ml"
                   min="1"
-                  max="8000"
+                  max="88000"
                   required
                   class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400"
                 />
@@ -136,7 +136,7 @@
                   type="number"
                   id="edit-decant-price-10ml"
                   min="1"
-                  max="8000"
+                  max="88000"
                   required
                   class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/10 text-sm text-white focus:outline-none focus:border-amber-400"
                 />
